@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>DJ Office · 다진오피스</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6EFE2;
+      --bg-grad-top: #FAF4E8;
+      --bg-grad-bottom: #EFE4D1;
+      --card: #FFFDF8;
+      --card-warm: #FDF6E6;
+      --card-border: rgba(120, 95, 60, 0.12);
+      --text: #2C241B;
+      --text-sub: #7A6B58;
+      --text-muted: #A39480;
+      --accent: #3C3226;
+      --green: #2E8B57;
+      --green-soft: #E5F4EB;
+      --red: #D9534F;
+      --red-soft: #FCEAE8;
+      --amber: #C98A2C;
+      --amber-soft: #F9EEDB;
+      --shadow: 0 10px 30px rgba(70, 50, 25, 0.06);
+      --shadow-sm: 0 4px 12px rgba(70, 50, 25, 0.05);
+      --radius-lg: 24px;
+      --radius-md: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background: linear-gradient(180deg, var(--bg-grad-top) 0%, var(--bg-grad-bottom) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      padding-bottom: 48px;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 18px 16px 32px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 2px solid #FFF;
+      box-shadow: var(--shadow-sm);
+      background: #F3E9D7;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-sub);
+      font-weight: 500;
+    }
+
+    .time-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 253, 248, 0.88);
+      border: 1px solid var(--card-border);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-sub);
+      box-shadow: var(--shadow-sm);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .dot.green { background: var(--green); }
+    .dot.red { background: var(--red); }
+    .dot.amber { background: var(--amber); }
+
+    /* Nav Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 2px 2px 14px;
+      margin: 0 -2px 4px;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      border: 1px solid var(--card-border);
+      background: rgba(255, 253, 248, 0.85);
+      color: var(--text-sub);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.18s ease;
+      font-family: inherit;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #FFFDF8;
+      border-color: var(--accent);
+      box-shadow: 0 6px 16px rgba(60, 50, 38, 0.22);
+    }
+
+    /* Card Base */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, #FFFDF7 0%, #FBF3E2 100%);
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--text-sub);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 14px;
+      height: 1.5px;
+      background: var(--text-muted);
+      display: inline-block;
+    }
+
+    .hero-title {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.35;
+      letter-spacing: -0.025em;
+      margin-bottom: 10px;
+    }
+
+    .hero-desc {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--card-border);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Office Map */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .section-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: var(--text-sub);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .section-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .map-wrap {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #F5EBDA;
+      border: 1px solid var(--card-border);
+    }
+
+    .map-img {
+      width: 100%;
+      display: block;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+    }
+
+    .map-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 253, 248, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(120, 95, 60, 0.16);
+      border-radius: 999px;
+      padding: 5px 9px 5px 8px;
+      box-shadow: 0 6px 16px rgba(45, 32, 15, 0.14);
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.16s ease;
+    }
+
+    .map-pin:active { transform: translate(-50%, -50%) scale(0.95); }
+
+    .pin-name {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .pin-status {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: #EFE7D8;
+      color: var(--text-sub);
+      white-space: nowrap;
+    }
+    .pin-status.red { background: var(--red-soft); color: var(--red); }
+    .pin-status.amber { background: var(--amber-soft); color: var(--amber); }
+    .pin-status.green { background: var(--green-soft); color: var(--green); }
+
+    /* Routine Timeline */
+    .timeline-scroll {
+      display: flex;
+      align-items: flex-start;
+      gap: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 8px 2px 12px;
+    }
+    .timeline-scroll::-webkit-scrollbar { display: none; }
+
+    .step {
+      min-width: 74px;
+      flex: 1;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding-right: 8px;
+    }
+
+    .step::before {
+      content: "";
+      position: absolute;
+      top: 10px;
+      left: 20px;
+      right: 0;
+      height: 2px;
+      background: #DFD5C5;
+    }
+    .step.done::before { background: #8DC6A6; }
+    .step:last-child::before { display: none; }
+
+    .step-node {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid #D5C9B6;
+      background: #FFFDF8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: #FFF;
+      position: relative;
+      z-index: 1;
+      margin-bottom: 8px;
+    }
+
+    .step.done .step-node {
+      background: var(--green);
+      border-color: var(--green);
+    }
+
+    .step-time {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+    .step.done .step-time { color: var(--green); }
+
+    .step-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .step.done .step-label { color: var(--text); }
+
+    .routine-next {
+      margin-top: 6px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(120, 95, 60, 0.14);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-sub);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    /* Task List */
+    .list-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin: 4px 4px 10px;
+    }
+
+    .task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .task-item {
+      background: rgba(255, 253, 248, 0.94);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: opacity 0.18s ease;
+    }
+
+    .task-item.checked { opacity: 0.55; }
+    .task-item.checked .task-title { text-decoration: line-through; }
+
+    .task-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: #F4EDE0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .task-body {
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .task-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.38;
+      margin-bottom: 3px;
+    }
+
+    .task-room {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .task-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .task-badge.urgent { background: var(--red-soft); color: var(--red); }
+    .task-badge.todo { background: #F1E9DA; color: var(--text-sub); }
+
+    .check-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid #D5C9B6;
+      background: #FFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-muted);
+      font-size: 13px;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+    .task-item.checked .check-btn {
+      background: var(--green);
+      border-color: var(--green);
+      color: #FFF;
+    }
+
+    /* Room Detail */
+    .room-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .room-stat {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 11px 8px;
+      text-align: center;
+    }
+
+    .room-stat-val {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .room-stat-lbl {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
+
+    .detail-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .detail-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .detail-meta {
+      font-size: 13px;
+      color: var(--text-sub);
+      line-height: 1.5;
+    }
+
+    /* Winnings (🏆 당첨 관리) */
+    .win-section { margin-top: 20px; }
+
+    .win-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-sub);
+      margin: 0 4px 10px;
+    }
+
+    .win-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .win-stat {
+      background: linear-gradient(180deg, #FEF9EF 0%, #FAF0DA 100%);
+      border: 1px solid rgba(198, 166, 112, 0.30);
+      border-radius: 16px;
+      padding: 14px 6px 12px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(120, 90, 40, 0.05);
+    }
+
+    .win-stat-val {
+      font-size: 18px;
+      font-weight: 800;
+      color: #4A3A24;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+
+    .win-stat-lbl {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #9C8A6A;
+      margin-top: 4px;
+    }
+
+    .win-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .win-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      background: rgba(255, 253, 248, 0.94);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 12px 13px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .win-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: #FBF1DD;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .win-body { flex: 1; min-width: 0; }
+
+    .win-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .win-meta {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .win-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .win-badge.wait { background: var(--amber-soft); color: var(--amber); }
+    .win-badge.done { background: var(--green-soft); color: var(--green); }
+
+    .win-empty {
+      margin-top: 10px;
+      border: 1.5px dashed #D8C7A8;
+      border-radius: 16px;
+      padding: 26px 16px;
+      text-align: center;
+      background: rgba(255, 253, 248, 0.55);
+    }
+
+    .win-empty-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #6B5A42;
+    }
+
+    .win-empty-sub {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #A3907A;
+      margin-top: 5px;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <img class="avatar" src="assets/avatar.png" alt="하건찡" />
+        <div>
+          <div class="brand-title" id="officeName">DJ Office</div>
+          <div class="brand-sub" id="officeSub">다진오피스 · 5개 파트 가동</div>
+        </div>
+      </div>
+      <div class="time-pill">
+        <span class="dot green"></span>
+        <span id="updatedAt">12.01 16:00 기준</span>
+      </div>
+    </header>
+
+    <nav class="tabs" id="tabs">
+      <button class="tab-btn active" data-tab="home">🏢 오피스</button>
+      <button class="tab-btn" data-tab="content">🖥️ 콘텐츠실</button>
+      <button class="tab-btn" data-tab="revenue">💰 수익화실</button>
+      <button class="tab-btn" data-tab="trial">🎁 영끌·체험실</button>
+      <button class="tab-btn" data-tab="apply">🎯 응모실</button>
+      <button class="tab-btn" data-tab="studio">🛠️ 스튜디오</button>
+    </nav>
+
+    <main id="homeView">
+      <section class="card hero-card">
+        <div class="eyebrow" id="heroEyebrow">WORKSPACE</div>
+        <h1 class="hero-title" id="heroTitle"></h1>
+        <p class="hero-desc" id="heroDesc"></p>
+        <div class="badge-row" id="heroBadges"></div>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <div class="section-label">OFFICE MAP · 5 ROOMS</div>
+          <div class="section-hint">핀을 눌러 이동</div>
+        </div>
+        <div class="map-wrap" id="mapWrap">
+          <img class="map-img" src="assets/office-map.png" alt="DJ Office Map" />
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <div class="section-label">🕒 TODAY'S ROUTINE</div>
+          <div class="section-hint" id="routineCounter"></div>
+        </div>
+        <div class="timeline-scroll" id="routineTimeline"></div>
+        <div class="routine-next" id="routineNext"></div>
+      </section>
+
+      <div class="list-title">확인 · 대기</div>
+      <div class="task-list" id="taskList"></div>
+    </main>
+
+    <main id="roomView" class="hidden"></main>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'dj_office_checked_v1';
+    let appData = null;
+    let activeTab = 'home';
+
+    function loadChecked() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
+      catch { return {}; }
+    }
+
+    function saveChecked(map) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(map)); } catch {}
+    }
+
+    function switchTab(tabId) {
+      activeTab = tabId;
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+
+      const homeView = document.getElementById('homeView');
+      const roomView = document.getElementById('roomView');
+
+      if (tabId === 'home') {
+        homeView.classList.remove('hidden');
+        roomView.classList.add('hidden');
+      } else {
+        homeView.classList.add('hidden');
+        roomView.classList.remove('hidden');
+        renderRoom(tabId);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderHome() {
+      document.getElementById('officeName').textContent = appData.officeName;
+      document.getElementById('officeSub').textContent = appData.subtitle;
+      document.getElementById('updatedAt').textContent = appData.updatedAt;
+
+      document.getElementById('heroEyebrow').textContent = appData.hero.eyebrow;
+      document.getElementById('heroTitle').textContent = appData.hero.title;
+      document.getElementById('heroDesc').textContent = appData.hero.description;
+
+      const badgesEl = document.getElementById('heroBadges');
+      badgesEl.innerHTML = appData.hero.badges.map(b =>
+        `<span class="stat-pill"><span class="dot ${b.dot}"></span>${b.label}</span>`
+      ).join('');
+
+      const mapWrap = document.getElementById('mapWrap');
+      mapWrap.querySelectorAll('.map-pin').forEach(el => el.remove());
+      appData.mapPins.forEach(pin => {
+        const btn = document.createElement('button');
+        btn.className = 'map-pin';
+        btn.style.top = pin.top;
+        btn.style.left = pin.left;
+        btn.innerHTML = `
+          <span>${pin.icon}</span>
+          <span class="pin-name">${pin.label}</span>
+          <span class="pin-status ${pin.dot}">${pin.status}</span>
+        `;
+        btn.onclick = () => switchTab(pin.id);
+        mapWrap.appendChild(btn);
+      });
+
+      document.getElementById('routineCounter').textContent =
+        `${appData.routine.completed}/${appData.routine.total} 완료`;
+
+      document.getElementById('routineTimeline').innerHTML = appData.routine.steps.map(s => `
+        <div class="step ${s.done ? 'done' : ''}">
+          <div class="step-node">${s.done ? '✓' : ''}</div>
+          <div class="step-time">${s.time}</div>
+          <div class="step-label">${s.label}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('routineNext').innerHTML =
+        `<span class="dot amber"></span><span>${appData.routine.nextLabel}</span>`;
+
+      renderTasks();
+    }
+
+    function renderTasks() {
+      const checked = loadChecked();
+      const list = document.getElementById('taskList');
+      list.innerHTML = '';
+
+      appData.tasks.forEach(task => {
+        const isDone = !!checked[task.id];
+        const item = document.createElement('div');
+        item.className = `task-item ${isDone ? 'checked' : ''}`;
+        item.innerHTML = `
+          <div class="task-icon">${task.icon}</div>
+          <div class="task-body">
+            <div class="task-title">${task.title}</div>
+            <div class="task-room">${task.room}</div>
+          </div>
+          <span class="task-badge ${task.badgeType}">${task.badge}</span>
+          <button class="check-btn" aria-label="완료 체크">✓</button>
+        `;
+        item.querySelector('.task-body').onclick = () => switchTab(task.roomId);
+        item.querySelector('.check-btn').onclick = () => {
+          const map = loadChecked();
+          map[task.id] = !map[task.id];
+          saveChecked(map);
+          renderTasks();
+        };
+        list.appendChild(item);
+      });
+    }
+
+    function renderRoom(roomId) {
+      const room = appData.rooms[roomId];
+      const roomView = document.getElementById('roomView');
+      const roomTasks = appData.tasks.filter(t => t.roomId === roomId);
+
+      roomView.innerHTML = `
+        <section class="card hero-card">
+          <div class="eyebrow">${room.icon} ${room.name}</div>
+          <h1 class="hero-title">${room.name}</h1>
+          <p class="hero-desc">${room.summary}</p>
+          <div class="room-stats">
+            ${room.stats.map(s => `
+              <div class="room-stat">
+                <div class="room-stat-val">${s.value}</div>
+                <div class="room-stat-lbl">${s.label}</div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <div class="list-title">진행 현황</div>
+        ${room.items.map(i => `
+          <div class="detail-card">
+            <div class="detail-title">${i.title}</div>
+            <div class="detail-meta">${i.meta}</div>
+          </div>
+        `).join('')}
+
+        ${room.winnings ? `
+          <div class="win-section">
+            <div class="win-head">🏆 당첨 관리</div>
+            <div class="win-stats">
+              <div class="win-stat">
+                <div class="win-stat-val">${room.winnings.summary.total}</div>
+                <div class="win-stat-lbl">누적 당첨</div>
+              </div>
+              <div class="win-stat">
+                <div class="win-stat-val">${room.winnings.summary.pending}</div>
+                <div class="win-stat-lbl">수령 · 후기 대기</div>
+              </div>
+              <div class="win-stat">
+                <div class="win-stat-val">${room.winnings.summary.benefit}</div>
+                <div class="win-stat-lbl">누적 혜택</div>
+              </div>
+            </div>
+            ${room.winnings.entries && room.winnings.entries.length ? `
+              <div class="win-list">
+                ${room.winnings.entries.map(w => `
+                  <div class="win-item">
+                    <div class="win-icon">${w.icon}</div>
+                    <div class="win-body">
+                      <div class="win-title">${w.title}</div>
+                      <div class="win-meta">${w.meta}</div>
+                    </div>
+                    <span class="win-badge ${w.state === 'done' ? 'done' : 'wait'}">${w.status}</span>
+                  </div>
+                `).join('')}
+              </div>
+            ` : `
+              <div class="win-empty">
+                <div class="win-empty-title">아직 확정된 당첨 내역이 없어요</div>
+                <div class="win-empty-sub">발표 확인 시 자동 기록됩니다</div>
+              </div>
+            `}
+          </div>
+        ` : ''}
+
+        ${roomTasks.length ? `
+          <div class="list-title" style="margin-top:16px;">이 파트의 확인 · 대기</div>
+          <div class="task-list">
+            ${roomTasks.map(t => `
+              <div class="task-item">
+                <div class="task-icon">${t.icon}</div>
+                <div class="task-body">
+                  <div class="task-title">${t.title}</div>
+                  <div class="task-room">${t.room}</div>
+                </div>
+                <span class="task-badge ${t.badgeType}">${t.badge}</span>
+              </div>
+            `).join('')}
+          </div>
+        ` : ''}
+      `;
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    fetch('data.json?v=' + Date.now())
+      .then(r => r.json())
+      .then(data => {
+        appData = data;
+        renderHome();
+      });
+  </script>
+</body>
+</html>
